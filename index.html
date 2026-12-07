@@ -190,7 +190,7 @@ footer .fine{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top:1px
 <footer><div class="in">
   <div><div style="width:180px;margin-bottom:14px" id="footLogo"></div><p class="mut">Custom software for construction and operations teams.</p></div>
   <div><h4>Company</h4><a href="#services">What we build</a><a href="#principles">How we work</a><a href="#contact">Contact</a></div>
-  <div><h4>Founders</h4><a href="#founders">Manuel Calzado Maycotte</a><a href="#founders">Daniel Sámano</a></div>
+  <div><h4>Founders</h4><a href="#founders">Manuel Calzado Maycotte</a><a href="#founders">Daniel Sámano Ramírez</a></div>
   <div><h4>Start here</h4><a href="#needs">Field reporting</a><a href="#needs">Billing and invoices</a><a href="#needs">Scheduling</a></div>
 </div>
 <div class="fine"><span>© 2026 Madex Technologies</span><span><a id="footMail" style="display:inline;color:inherit"></a></span></div>
@@ -283,7 +283,7 @@ document.getElementById('rules').innerHTML=rules.map(r=>`<div class="rule"><h3>$
 /* founders */
 const people=[
  {i:'MM',ph:'madex-profile.jpg',hair:'#1B2140',skin:'#E2B48F',tone:0,n:'Manuel Calzado Maycotte',r:'Co-founder · Software and delivery',p:'Spent ten years at Microsoft building software. At Madex he leads every build directly with clients, in English and Spanish, and owns how the software is designed, tested and delivered.',l:['A decade of Microsoft engineering practice','Leads each client build personally','Bilingual, working with US and Mexican teams']},
- {i:'DS',ph:'dani-profile.jpg',hair:'#2A1E1A',skin:'#C99673',tone:1,n:'Daniel Sámano',r:'Co-founder · Construction and operations',p:'Architect and co-founder of Octa Projects in Monterrey, a design and construction firm running since 2016. He brings first-hand knowledge of how projects are designed, managed and built.',l:['Architectural design to turnkey construction','Project management on real job sites',`<a href="https://www.octaprojects.com/">octaprojects.com</a>`]}];
+ {i:'DS',ph:'dani-profile.jpg',hair:'#2A1E1A',skin:'#C99673',tone:1,n:'Daniel Sámano Ramírez',r:'Co-founder · Construction and operations',p:'Architect and co-founder of Octa Projects in Monterrey, a design and construction firm running since 2016. He brings first-hand knowledge of how projects are designed, managed and built.',l:['Architectural design to turnkey construction','Project management on real job sites',`<a href="https://www.octaprojects.com/">octaprojects.com</a>`]}];
 /* Illustrated avatars; set ph to an image data-URI or file path to show a real photo instead */
 const avatar=f=>{if(f.ph)return `<div class="av"><img src="${f.ph}" alt="${f.n}"></div>`;
  const hair=f.tone?'<path d="M30 46c0-16 9-24 22-24s22 8 22 24c-5-9-12-12-22-12s-17 3-22 12z" fill="'+f.hair+'"/>':'<path d="M28 50c-2-20 9-30 24-30s26 10 24 30c-3-10-6-16-12-19-8 4-22 4-28-2-5 4-8 11-8 21z" fill="'+f.hair+'"/>';
