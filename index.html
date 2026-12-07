@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madex Technologies · Custom software for construction and operations</title>
+<meta name="description" content="Madex Technologies builds custom software for construction and operations teams: field reporting, scheduling, billing and automation.">
+<meta property="og:title" content="Madex Technologies">
+<meta property="og:description" content="Custom software for construction and operations teams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, quiet engineering studio; plain sentences, no hype.
+   IDEA: a control room for field and office work, the flask at its centre.
+   PICTURE: orbit console: MADEX flask core with the four things we connect circling it.
+   COLOUR and TYPE: night #05070F, brand navy, blue-to-violet gradient from the logo; Geist + Montserrat.
+   LAYOUT: sticky nav, hero with console, needs picker, services, principles, founders, contact, footer. */
+:root{color-scheme:dark;--bg:#05070F;--bg2:#0A0E1A;--card:#0D1222;--line:#1C2438;--ink:#EEF1F6;--mut:#97A0B3;--b1:#3FA4F6;--b2:#2F5BF0;--v:#6A3CFF;--grad:linear-gradient(120deg,#3FA4F6,#2F5BF0 55%,#6A2CF0)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.035em}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08}
+h3{font-size:19px;line-height:1.3}
+p{margin:0}
+.lab{font-size:14px;font-weight:500;color:var(--b1);margin-bottom:14px}
+.mut{color:var(--mut)}
+.lead{font-size:18px;color:var(--mut);max-width:620px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(5,7,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px);max-width:none}
+.brand{width:150px;flex:none}
+.links{display:flex;gap:22px;flex:1;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;color:var(--mut)}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:0;font:600 15px Geist,sans-serif;text-decoration:none;cursor:pointer;color:#fff;background:var(--grad);box-shadow:0 8px 30px -10px #2F5BF0}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--b1);outline-offset:3px}
+/* hero */
+.hero{background:radial-gradient(90% 80% at 85% 10%,rgba(47,91,240,.28),transparent 60%),radial-gradient(60% 60% at 10% 100%,rgba(106,60,255,.14),transparent 70%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.mark{width:min(420px,100%);margin-bottom:28px}
+.hero .lead{margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px}
+.chip b{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.console{background:linear-gradient(180deg,#0C1122,#070A14);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 40px 80px -40px #000}
+.console .top{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:2px 4px 10px}
+.orbit{position:relative;aspect-ratio:1/.78}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.tabs button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0A0F1D;color:var(--mut);font:500 14px Geist,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#111A33;color:var(--ink);border-color:#2F5BF0}
+.detail{margin-top:12px;padding:16px;border-radius:14px;background:#0A0F1D;border:1px solid var(--line);min-height:112px}
+.detail h3{margin-bottom:6px}
+.detail p{color:var(--mut);font-size:15px}
+@media (prefers-reduced-motion:no-preference){.spin{animation:sp 60s linear infinite;transform-origin:300px 234px}@keyframes sp{to{transform:rotate(360deg)}}}
+/* needs */
+.needs{background:var(--bg2);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.pick button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Geist,sans-serif;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--grad);border-color:transparent}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.answer ol{margin:14px 0 0;padding-left:20px;color:var(--mut)}
+.answer li{margin:6px 0}
+.answer .time{display:inline-block;margin-top:16px;font-size:14px;color:var(--b1)}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:#111A33;display:grid;place-items:center;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.card ul{margin:4px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.card li{padding:6px 0;border-top:1px solid var(--line)}
+.card.wide{grid-column:span 3;flex-direction:row;align-items:center;gap:28px;background:linear-gradient(120deg,#0E1630,#120E2E)}
+.card.wide>div{flex:1}
+/* principles */
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.rule{border-top:2px solid #2F5BF0;padding-top:18px}
+.rule p{color:var(--mut);font-size:15px;margin-top:8px}
+/* labs */
+.labs{background:var(--bg2);border-block:1px solid var(--line)}
+.labs .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.flow{display:grid;gap:10px}
+.flow{gap:14px}
+.step{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.av{width:104px;height:104px;border-radius:24px;overflow:hidden;background:var(--grad);position:relative;box-shadow:0 14px 30px -14px #2F5BF0}.av svg,.av img{width:100%;height:100%;object-fit:cover;display:block}
+.step .role{font-size:14px;color:var(--b1);margin:2px 0 8px}
+.step p{font-size:15px;color:var(--mut)}
+.step ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
+.step a{color:var(--b1)}
+/* contact */
+form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+label{font-size:14px;color:var(--mut);display:grid;gap:6px}
+input,textarea,select{font:16px Geist,sans-serif;color:var(--ink);background:#080C18;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+.ok{font-size:14px;color:var(--b1);min-height:1.4em}
+footer{border-top:1px solid var(--line);padding:40px max(5vw,16px) 28px}
+footer .in{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px;font-size:14px}
+footer h4{margin:0 0 10px;font-size:14px;font-weight:600}
+footer a{display:block;color:var(--mut);text-decoration:none;padding:3px 0}
+footer .fine{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+@media (max-width:900px){.hero .in,.two,.labs .in{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.card.wide{grid-column:span 2}.rules{grid-template-columns:1fr 1fr}footer .in{grid-template-columns:1fr 1fr}.links{display:none}nav .in{justify-content:space-between}}
+@media (max-width:600px){.step{grid-template-columns:1fr}.av{width:88px;height:88px}.grid,.rules{grid-template-columns:1fr}.card.wide{grid-column:auto;flex-direction:column;align-items:flex-start}.tabs{grid-template-columns:1fr 1fr}footer .in{grid-template-columns:1fr}.brand{width:120px}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="#top" aria-label="Madex Technologies home" id="navLogo"></a>
+  <div class="links"><a href="#needs">Start here</a><a href="#services">What we build</a><a href="#principles">How we work</a><a href="#founders">Founders</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="#contact">Book a call</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+  <div>
+    <div class="mark" id="heroLogo"></div>
+    <h1>Software that runs the job site and the back office.</h1>
+    <p class="lead">Madex Technologies builds custom software for construction and operations teams: field reporting, scheduling, billing and the automation that ties them together. Founded by a Microsoft software engineer and an architect who builds for a living.</p>
+    <div class="cta"><a class="btn" href="#needs">Find your starting point →</a><a class="btn ghost" href="#services">See what we build</a></div>
+    <div class="chips">
+      <div class="chip"><b>For field teams</b>Daily reports and crews</div>
+      <div class="chip"><b>For the office</b>Invoices and job costing</div>
+      <div class="chip"><b>For owners</b>One live view of every job</div>
+    </div>
+  </div>
+  <div class="console" aria-label="The Madex platform">
+    <div class="top"><span>The Madex platform</span><span>● Live</span></div>
+    <div class="orbit"><svg viewBox="0 0 600 468" id="orbit" role="img" aria-label="Field, office, data and automation connected around the Madex core"></svg></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="detail" id="detail" role="tabpanel"></div>
+  </div>
+</div></header>
+
+<section class="band needs" id="needs"><div class="in two">
+  <div>
+    <div class="lab">Start here</div>
+    <h2>What do you need to get done?</h2>
+    <p class="lead" style="margin-top:14px">Pick the problem that costs you the most time. We will show how a first build usually goes.</p>
+    <div class="pick" id="pick"></div>
+  </div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="services"><div class="in">
+  <div class="lab">What we build</div>
+  <h2>One team. The whole stack your operation runs on.</h2>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band" id="principles" style="padding-top:0"><div class="in">
+  <div class="lab">How we work</div>
+  <h2>The rules every build follows.</h2>
+  <div class="rules" id="rules"></div>
+</div></section>
+
+<section class="band labs" id="founders"><div class="in">
+  <div>
+    <div class="lab">Founders</div>
+    <h2>Software rigor from Microsoft. Know-how from the job site.</h2>
+    <p class="lead" style="margin-top:14px">Madex brings together two people who know both sides of the problem: how to build software that holds up at scale, and how a construction project actually runs from design to handover.</p>
+    <p class="note">The name says it: M for Manuel, D for Daniel, joined by the flask, and EX for experiments.</p>
+  </div>
+  <div class="flow" id="flow"></div>
+</div></section>
+
+<section class="band" id="contact"><div class="in two">
+  <div>
+    <div class="lab">Contact</div>
+    <h2>Have a process that still lives in spreadsheets?</h2>
+    <p class="lead" style="margin-top:14px">Tell us what slows your team down. We will come back with a first idea and a rough timeline.</p>
+  </div>
+  <form id="form" novalidate>
+    <label>Name<input id="fName" autocomplete="name" required></label>
+    <label>Company<input id="fCo" autocomplete="organization"></label>
+    <label>What should we build?<textarea id="fMsg" required></textarea></label>
+    <button class="btn" type="submit">Send</button>
+    <p class="note" style="margin:0">This opens your email app with your message ready to send. Or write to us at <a id="formMail" style="color:inherit"></a>.</p>
+    <div class="ok" id="ok"></div>
+  </form>
+</div></section>
+
+<footer><div class="in">
+  <div><div style="width:180px;margin-bottom:14px" id="footLogo"></div><p class="mut">Custom software for construction and operations teams.</p></div>
+  <div><h4>Company</h4><a href="#services">What we build</a><a href="#principles">How we work</a><a href="#contact">Contact</a></div>
+  <div><h4>Founders</h4><a href="#founders">Manuel Maycotte</a><a href="#founders">Daniel Sámano</a></div>
+  <div><h4>Start here</h4><a href="#needs">Field reporting</a><a href="#needs">Billing and invoices</a><a href="#needs">Scheduling</a></div>
+</div>
+<div class="fine"><span>© 2026 Madex Technologies</span><span><a id="footMail" style="display:inline;color:inherit"></a></span></div>
+</footer>
+
+<script>
+{
+/* MADEX logo: vector geometry from the approved logo proposal, unchanged */
+const G={M:'M0,100V0H31.3L90.3,51.7L143,0H185.7V100H156.4V26.7L98.1,85H84.3L29.8,36.3V100Z',FL:'M244,-6H273V3H259.6V23.2L228.6,80H258V100H190.3L247,8V3H244Z',FR:'M262.8,27.5L281.1,17L328.9,100H265.6V80H292.9Z',DI:'M261.8,61L269.6,70.3L261.8,79.6L254,70.3Z',D:'M315.5,0H398.7A50,50 0 0 1 398.7,100H333.5V76H398.7A20,24 0 0 0 418.7,52A20,25 0 0 0 398.7,27H330.5Z',ET:'M448,0H566.1L681.1,100H638.9L553.5,27H466.4Z',EM:'M458.7,33H524Q533,33 533,42V53Q533,62 524,62H479.9Z',EB:'M456.7,100V67H486V78H550.5L579.2,53.3L598.8,70L564,100Z',XA:'M641,0H680L625.3,47.1L605.9,30.3Z'};
+const DOT={cx:261.8,cy:-25,r:11};
+const MDX={MD:'M0,100V0H29.3L93.5,49L151,0H231A50,50 0 0 1 231,100H148V68L159,57H170.5V75H231A25,25 0 0 0 231,25H161L97.8,76H87.9L25,28.3V100Z',XB:'M275,0H310L407,100H372Z',XU:'M372,0H407L361,47.4L343.5,29.4Z',XL:'M321,52.6L338.5,70.6L310,100H275Z'};
+let uid=0;
+const defs=id=>`<linearGradient id="f${id}" gradientUnits="userSpaceOnUse" x1="200" y1="100" x2="325" y2="10"><stop offset="0" stop-color="#4FB0FF"/><stop offset=".55" stop-color="#3F6BFF"/><stop offset="1" stop-color="#7B4DFF"/></linearGradient>
+<linearGradient id="e${id}" gradientUnits="userSpaceOnUse" x1="450" y1="0" x2="690" y2="100"><stop offset="0" stop-color="#3E7BFF"/><stop offset=".5" stop-color="#4D6BFF"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient>
+<linearGradient id="a${id}" gradientUnits="userSpaceOnUse" x1="680" y1="0" x2="600" y2="50"><stop offset="0" stop-color="#5AA8FF"/><stop offset="1" stop-color="#3E7BFF"/></linearGradient>
+<linearGradient id="x${id}" gradientUnits="userSpaceOnUse" x1="275" y1="0" x2="407" y2="100"><stop offset="0" stop-color="#4FB0FF"/><stop offset="1" stop-color="#3F5BFF"/></linearGradient>
+<filter id="g${id}" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+const sh=(d,c)=>`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="1.1" stroke-linejoin="round"/>`;
+function flask(id){const f=`url(#f${id})`;return sh(G.FL,f)+sh(G.FR,f)+sh(G.DI,f)+`<circle cx="${DOT.cx}" cy="${DOT.cy}" r="${DOT.r}" fill="${f}"/>`}
+function wordmark({tech=true,glow=false}={}){
+  const id=++uid,ink='#FFFFFF',ex=`url(#e${id})`;
+  const inner=sh(G.M,ink)+sh(G.D,ink)+flask(id)+sh(G.ET,ex)+sh(G.XA,`url(#a${id})`)+sh(G.EM,ink)+sh(G.EB,ink);
+  return `<svg viewBox="-12 -48 705 ${tech?205:150}" role="img" aria-label="MADEX Technologies"><defs>${defs(id)}</defs><g ${glow?`filter="url(#g${id})"`:''}>${inner}${tech?`<text x="79" y="151" font-family="Montserrat,sans-serif" font-weight="400" font-size="30" fill="#E4E8F0" textLength="523" lengthAdjust="spacing">TECHNOLOGIES</text>`:''}</g></svg>`;
+}
+function mdxMark(){const id=++uid,x=`url(#x${id})`;return `<svg viewBox="-14 -14 435 128" role="img" aria-label="MDX Labs"><defs>${defs(id)}</defs>${sh(MDX.MD,'#FFFFFF')}${sh(MDX.XB,x)}${sh(MDX.XU,x)}${sh(MDX.XL,x)}</svg>`}
+document.getElementById('navLogo').innerHTML=wordmark({tech:true});
+document.getElementById('heroLogo').innerHTML=wordmark({glow:true});
+document.getElementById('footLogo').innerHTML=wordmark();
+
+/* hero console */
+const nodes=[
+ {k:'Field',x:120,y:110,t:'Field',h:'Reports from the job site, not the truck.',p:'Daily logs, photos, timesheets and safety checks on a phone, synced to the office the moment the crew taps save.'},
+ {k:'Office',x:480,y:110,t:'Office',h:'Billing that follows the work.',p:'Invoices, change orders and job costing built from what actually happened in the field, ready for your accounting system.'},
+ {k:'Data',x:120,y:360,t:'Data',h:'One live view of every job.',p:'Progress, cost and schedule in one place, so owners and project managers see the same numbers.'},
+ {k:'Automation',x:480,y:360,t:'Automation',h:'The busywork, handled.',p:'AI agents and workflows that chase approvals, fill forms and flag problems before they reach the client.'}];
+const cid=++uid;
+const o=document.getElementById('orbit');
+o.innerHTML=`<defs>${defs(cid)}<radialGradient id="core" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#1A2550"/><stop offset="1" stop-color="#090D1C"/></radialGradient></defs>
+<g class="spin"><circle cx="300" cy="234" r="190" fill="none" stroke="#1C2438" stroke-dasharray="3 7"/><circle cx="300" cy="44" r="5" fill="#3FA4F6"/><circle cx="490" cy="234" r="4" fill="#6A3CFF"/></g>
+<circle cx="300" cy="234" r="128" fill="none" stroke="#1C2438"/>
+${nodes.map((n,i)=>`<line x1="300" y1="234" x2="${n.x}" y2="${n.y}" stroke="url(#e${cid})" stroke-opacity=".35" stroke-width="1.5" id="ln${i}"/>`).join('')}
+<rect x="230" y="164" width="140" height="140" rx="34" fill="url(#core)" stroke="#2A3660"/>
+<g transform="translate(300 240) scale(.62) translate(-259.6 -31.5)" filter="url(#g${cid})">${flask(cid)}</g>
+${nodes.map((n,i)=>`<g class="nd" data-i="${i}" style="cursor:pointer"><rect x="${n.x-62}" y="${n.y-22}" width="124" height="44" rx="22" fill="#0A0F1D" stroke="#2A3354" id="nb${i}"/><text x="${n.x}" y="${n.y+5}" text-anchor="middle" fill="#EEF1F6" font-family="Geist,sans-serif" font-size="16" font-weight="500">${n.t}</text></g>`).join('')}`;
+const tabs=document.getElementById('tabs'),det=document.getElementById('detail');
+tabs.innerHTML=nodes.map((n,i)=>`<button role="tab" id="tab${i}" aria-selected="false">${n.t}</button>`).join('');
+function sel(i){
+  nodes.forEach((n,j)=>{document.getElementById('tab'+j).setAttribute('aria-selected',i===j);document.getElementById('nb'+j).setAttribute('stroke',i===j?'#3F6BFF':'#2A3354');document.getElementById('ln'+j).setAttribute('stroke-opacity',i===j?'1':'.35')});
+  det.innerHTML=`<h3>${nodes[i].h}</h3><p>${nodes[i].p}</p>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(+b.id.slice(3))});
+tabs.addEventListener('keydown',e=>{const cur=nodes.findIndex((n,j)=>document.getElementById('tab'+j).getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:3))%4;sel(n);document.getElementById('tab'+n).focus()}});
+o.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)sel(+g.dataset.i)});
+sel(0);
+
+/* needs picker */
+const needs=[
+ {k:'Paper daily reports',s:['We sit with a foreman for a day and map the report you use now.','We ship a phone form that matches it, with photos and sign-off.','Reports land in the office as a searchable log and a weekly summary.'],t:'First version in about 2 weeks'},
+ {k:'Slow invoicing',s:['We trace how a job turns into an invoice today, step by step.','We build the invoice from field data and your rates, with a review screen.','Approved invoices export to your accounting tool.'],t:'First version in about 3 weeks'},
+ {k:'Scheduling crews',s:['We list your crews, skills and the rules your dispatcher keeps in their head.','We build a shared board with conflicts flagged as you drag.','Crews get their next day on their phone each evening.'],t:'First version in about 3 weeks'},
+ {k:'Too many spreadsheets',s:['We collect the sheets and find the ones everyone actually trusts.','We turn them into one small app with the same columns and real permissions.','The old sheets go read-only once the team is comfortable.'],t:'First version in about 2 weeks'},
+ {k:'Repetitive admin work',s:['We pick one task your team repeats every day.','We build an AI agent that drafts the work and a person approves it.','We measure the hours saved before automating the next task.'],t:'First version in about 1 week'}];
+const pick=document.getElementById('pick'),ans=document.getElementById('answer');
+pick.innerHTML=needs.map((n,i)=>`<button type="button" id="nd${i}" aria-pressed="false">${n.k}</button>`).join('');
+function need(i){needs.forEach((n,j)=>document.getElementById('nd'+j).setAttribute('aria-pressed',i===j));const n=needs[i];
+  ans.innerHTML=`<h3>${n.k}: how a first build goes</h3><ol>${n.s.map(s=>`<li>${s}</li>`).join('')}</ol><span class="time">${n.t}</span><p class="note">Sample timelines; every project is scoped on a call.</p>`}
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)need(+b.id.slice(2))});
+need(0);
+
+/* services */
+const ico=p=>`<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5AA8FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
+const cards=[
+ {i:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>',h:'Field apps',p:'Mobile tools crews actually use: simple screens, offline first, big buttons.',l:['Daily logs and photos','Timesheets and crews','Safety checklists']},
+ {i:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',h:'Back-office systems',p:'Billing, job costing and approvals that follow the work instead of retyping it.',l:['Invoices from field data','Change orders','Accounting exports']},
+ {i:'<path d="M3 20V10M9 20V4M15 20v-7M21 20V8"/>',h:'Dashboards',p:'One live view of every job for owners, project managers and clients.',l:['Cost against budget','Schedule and progress','Client-ready reports']},
+ {i:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',h:'AI agents',p:'Assistants that draft, check and chase the routine work, with a person approving.',l:['Document intake','Email and follow-ups','Data clean-up']},
+ {i:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',h:'Integrations',p:'Connect the tools you already pay for so data moves without copy and paste.',l:['Accounting and ERP','Email and calendars','Project boards']},
+ {i:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',h:'Support and hosting',p:'We keep what we build running, updated and backed up after launch.',l:['Monitoring','Weekly releases','Backups']}];
+document.getElementById('cards').innerHTML=cards.map(c=>`<article class="card">${ico(c.i)}<h3>${c.h}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')+
+ `<article class="card wide"><div><h3>Not sure which one you need?</h3><p>Most clients start with one painful process and grow from there. Tell us the problem and we will suggest the smallest useful first build.</p></div><a class="btn" href="#needs">Start here</a></article>`;
+
+/* principles */
+const rules=[
+ {h:'One job, done properly',p:'Every build starts from one clear problem and a written design you approve.'},
+ {h:'See it before we build it',p:'You click through a working mock-up and correct it before any code is written.'},
+ {h:'Your team signs off',p:'Nothing goes live until the people who will use it say it works.'},
+ {h:'Show the evidence',p:'Each release comes with what changed, what was tested and what is still open.'}];
+document.getElementById('rules').innerHTML=rules.map(r=>`<div class="rule"><h3>${r.h}</h3><p>${r.p}</p></div>`).join('');
+
+/* founders */
+const people=[
+ {i:'MM',ph:'madex-profile.jpg',hair:'#1B2140',skin:'#E2B48F',tone:0,n:'Manuel Maycotte',r:'Co-founder · Software and delivery',p:'Spent ten years at Microsoft building software. At Madex he leads every build directly with clients, in English and Spanish, and owns how the software is designed, tested and delivered.',l:['A decade of Microsoft engineering practice','Leads each client build personally','Bilingual, working with US and Mexican teams']},
+ {i:'DS',ph:'dani-profile.jpg',hair:'#2A1E1A',skin:'#C99673',tone:1,n:'Daniel Sámano',r:'Co-founder · Construction and operations',p:'Architect and co-founder of Octa Projects in Monterrey, a design and construction firm running since 2016. He brings first-hand knowledge of how projects are designed, managed and built.',l:['Architectural design to turnkey construction','Project management on real job sites',`<a href="https://www.octaprojects.com/">octaprojects.com</a>`]}];
+/* Illustrated avatars; set ph to an image data-URI or file path to show a real photo instead */
+const avatar=f=>{if(f.ph)return `<div class="av"><img src="${f.ph}" alt="${f.n}"></div>`;
+ const hair=f.tone?'<path d="M30 46c0-16 9-24 22-24s22 8 22 24c-5-9-12-12-22-12s-17 3-22 12z" fill="'+f.hair+'"/>':'<path d="M28 50c-2-20 9-30 24-30s26 10 24 30c-3-10-6-16-12-19-8 4-22 4-28-2-5 4-8 11-8 21z" fill="'+f.hair+'"/>';
+ return `<div class="av" role="img" aria-label="Illustrated portrait of ${f.n}"><svg viewBox="0 0 104 104"><defs><linearGradient id="bg${f.i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FA4F6"/><stop offset=".55" stop-color="#2F5BF0"/><stop offset="1" stop-color="#6A2CF0"/></linearGradient></defs><rect width="104" height="104" fill="url(#bg${f.i})"/><circle cx="84" cy="18" r="30" fill="#fff" opacity=".1"/><path d="M12 104c0-22 18-34 40-34s40 12 40 34z" fill="#0A1150"/><path d="M42 72l10 12 10-12" fill="#fff" opacity=".9"/><rect x="45" y="58" width="14" height="14" rx="5" fill="${f.skin}"/><ellipse cx="52" cy="46" rx="19" ry="21" fill="${f.skin}"/>${hair}</svg></div>`};
+document.getElementById('flow').innerHTML=people.map(f=>`<div class="step">${avatar(f)}<div><h3>${f.n}</h3><div class="role">${f.r}</div><p>${f.p}</p><ul>${f.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+/* contact: opens the visitor's email app addressed to Madex (no backend, no third party) */
+const MAIL='manuel@madextechnologies.com';
+for(const id of ['footMail','formMail']){const a=document.getElementById(id);a.href='mailto:'+MAIL;a.textContent=MAIL}
+const form=document.getElementById('form'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('fName').value.trim(),c=document.getElementById('fCo').value.trim(),m=document.getElementById('fMsg').value.trim();
+  if(!n||!m){ok.textContent='Please add your name and what you need.';return}
+  const sub='Project inquiry from '+n+(c?' ('+c+')':''),body=m+'\n\n'+n+(c?'\n'+c:'');
+  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  ok.textContent='Your email app should open with the message ready. If it does not, write to '+MAIL+'.'});
+}
+</script>
+</body>
+</html>
